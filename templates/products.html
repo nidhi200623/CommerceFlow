@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='products.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="product-table-wrapper">
+
+    <table class="premium-table">
+
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>
+                    <div class="product-cell">
+                        <div class="product-avatar">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div>
+                            <h5>{{ product.name }}</h5>
+                            <span>SKU: PRD-{{ product.product_id }}</span>
+                        </div>
+                    </div>
+                </td>
+
+                <td>{{ product.category }}</td>
+                <td class="price">₹{{ product.price }}</td>
+
+                <td>
+                    {% if product.stock <= 3 %}
+                        <span class="stock low">{{ product.stock }} left</span>
+                    {% else %}
+                        <span class="stock normal">{{ product.stock }} in stock</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if product.stock == 0 %}
+                        <span class="badge-status danger">Out of Stock</span>
+                    {% elif product.stock <= 3 %}
+                        <span class="badge-status warning">Low Stock</span>
+                    {% else %}
+                        <span class="badge-status success">Available</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <div class="table-actions">
+                        <a href="/edit-product/{{ product.product_id }}" class="action edit">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        <a href="/delete-product/{{ product.product_id }}" class="action delete">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
